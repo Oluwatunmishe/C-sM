@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COSMOS // Space Mission Control</title>
+
+  <!-- Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- External libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── TOOLTIP (hover over globe markers) ── -->
+  <div id="tooltip">
+    <div class="tt-name"    id="tt-name"></div>
+    <div class="tt-country" id="tt-country"></div>
+    <div class="tt-row"><span>Launches</span><span class="tt-val" id="tt-launches"></span></div>
+    <div class="tt-row"><span>Active</span>  <span class="tt-val" id="tt-active"></span></div>
+    <div class="tt-row"><span>Founded</span> <span class="tt-val" id="tt-founded"></span></div>
+  </div>
+
+  <div class="container">
+
+    <!-- ══ HEADER ══ -->
+    <header>
+      <div>
+        <div class="logo">SmC</div>
+        <div class="tagline">Global Space Mission Intelligence Dashboard</div>
+      </div>
+      <div class="live-indicator">
+        <div class="live-dot"></div>
+        Live Tracking · 2024
+      </div>
+    </header>
+
+    <!-- ══ STAT STRIP ══ -->
+    <div class="stat-strip">
+      <div class="stat-card">
+        <div class="stat-label">Total Launches (2024)</div>
+        <div class="stat-value" id="count-launches">0</div>
+        <div class="stat-sub">↑ 18% from 2023</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Active Space Agencies</div>
+        <div class="stat-value" id="count-agencies">0</div>
+        <div class="stat-sub">Across 32 nations</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Satellites in Orbit</div>
+        <div class="stat-value" id="count-sats">0</div>
+        <div class="stat-sub">↑ 2,400 added in 2024</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Success Rate</div>
+        <div class="stat-value" id="count-rate">0</div>
+        <div class="stat-sub">Global average 2024</div>
+      </div>
+    </div>
+
+    <!-- ══ MAIN GRID ══ -->
+    <div class="main-grid">
+
+      <!-- Globe Panel -->
+      <div class="globe-panel">
+        <div class="panel-header">
+          <div class="panel-title">Launch Site Atlas</div>
+          <button class="rotate-toggle active" id="rotate-btn" onclick="toggleRotation()">
+            ⟳ Rotating
+          </button>
+        </div>
+        <div id="globe-container">
+          <svg id="globe-svg" viewBox="0 0 500 500"></svg>
+          <div class="globe-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:#00f0ff;box-shadow:0 0 8px #00f0ff"></div>USA</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#ff2d78;box-shadow:0 0 8px #ff2d78"></div>Russia / USSR</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#ffe600;box-shadow:0 0 8px #ffe600"></div>China</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#39ff14;box-shadow:0 0 8px #39ff14"></div>Europe / ESA</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#ff6b00;box-shadow:0 0 8px #ff6b00"></div>Other</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="sidebar">
+
+        <!-- Launches by Nation -->
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">Launches by Nation</div>
+          </div>
+          <div class="country-list" id="country-list"></div>
+        </div>
+
+        <!-- Mission Milestones -->
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">Mission Milestones</div>
+          </div>
+          <div class="timeline" id="timeline"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══ BOTTOM CHARTS ══ -->
+    <div class="bottom-grid">
+
+      <!-- Annual Launch Trend -->
+      <div class="panel">
+        <div class="section-label">Annual Global Launches (2000–2024)</div>
+        <svg id="trend-svg" height="180"></svg>
+      </div>
+
+      <!-- Mission Type Donut -->
+      <div class="panel">
+        <div class="section-label">Mission Type Distribution (2024)</div>
+        <div id="donut-container">
+          <svg id="donut-svg" width="160" height="160"></svg>
+          <div class="donut-legend" id="donut-legend"></div>
+        </div>
+      </div>
+
+    </div>
+
+  </div><!-- /.container -->
+
+  <!-- App logic (loaded after DOM) -->
+  <script src="script.js"></script>
+
+</body>
+</html>
